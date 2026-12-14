@@ -385,8 +385,13 @@ a.nav-status:hover {
 }
 
 .hero-name .thin {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(242, 242, 239, 0.65);
+  /* The variable font keeps overlapping contours inside letters, which a bare
+     stroke shows as boxes. Painting the background-coloured fill over the
+     stroke hides those inner lines; the stroke is doubled because its inner
+     half is covered. */
+  color: var(--bg);
+  -webkit-text-stroke: 2px rgba(242, 242, 239, 0.65);
+  paint-order: stroke fill;
   transition: -webkit-text-stroke-color 0.4s ease;
 }
 

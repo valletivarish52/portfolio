@@ -46,7 +46,7 @@ export const EXPERIENCE = [
     meta: "Client: Axis Max Life Insurance · Hyderabad",
     period: "Nov 2024 - Present",
     summary:
-      "I built the systems Axis Max Life uses to set up new insurance products and to search policies. Now I'm adding policy reinstatement, the process that brings a lapsed policy back, to eight services. New products launch without a code release, the slowest searches take under 3 seconds instead of 15, and I look after my own systems in production.",
+      "I built the systems Axis Max Life uses to set up new insurance products and to search policies. Now I'm building policy reinstatement, the process that brings a lapsed policy back, across the underwriting platform. New products launch without a code release, the slowest searches take under 3 seconds instead of 15, and I look after my own systems in production.",
   },
   {
     company: "Monocept",
@@ -73,6 +73,7 @@ export interface WorkItem {
     approach?: string;
     outcome?: string;
     points?: string[];
+    flows?: { title: string; steps: string[] }[];
   };
   link?: string;
   /** Live site shown as an embedded preview in place of the flow-field art. */
@@ -83,8 +84,8 @@ export interface WorkItem {
 
 export const WORK: WorkItem[] = [
   {
-    name: "Insurance policy onboarding",
-    kind: "Client work for Axis Max Life · Monocept",
+    name: "MPro",
+    kind: "Policy onboarding and search · Axis Max Life",
     desc: "Axis Max Life launches and issues insurance policies on this platform. I converted its product rules into configuration, removed 3 to 4 database calls from every policy, and reduced the slowest searches from 15 seconds to under 3.",
     stack: ["Spring Boot", "MongoDB", "AWS S3", "CloudFront", "Redis"],
     year: "2025",
@@ -107,20 +108,49 @@ export const WORK: WorkItem[] = [
     },
   },
   {
-    name: "Lapsed policy reinstatement",
-    kind: "Client work for Axis Max Life · Monocept · In progress",
-    desc: "Axis Max Life uses this event-driven platform to bring lapsed policies back. I'm adding reinstatement to 8 services and passing the new data through 15 downstream APIs without breaking any integration that already uses them.",
-    stack: ["Java", "Spring Boot", "DynamoDB", "SQS", "Microservices"],
+    name: "Dolphin",
+    kind: "Underwriting and policy reinstatement · Axis Max Life · In progress",
+    desc: "I'm building backend support for bringing lapsed policies back on Axis Max Life's underwriting platform. I extended 15 APIs across 7 microservices, built the decision flows for payment checks, cancellations and counter offers, and I'm designing the integration with an AI underwriting service.",
+    stack: ["Java", "Spring Boot", "AWS SQS", "DynamoDB", "S3"],
     year: "2026",
     seed: 521,
     tint: "127, 224, 195",
     caseStudy: {
+      overview:
+        "I've worked on Axis Max Life's underwriting platform since September 2025. Since July 2026 my main work has been reinstatement: letting a lapsed policy come back through the same underwriting checks a new policy goes through.",
       problem:
-        "Bringing back a lapsed policy involves many services. The new case details have to reach 8 backend services and 15 downstream callback APIs, and other teams' integrations already depend on every one of those APIs.",
+        "Underwriting was built for new policies. A reinstatement case needs its own tables, document types, payment and fund checks, and decisions such as a counter offer, and it has to pass through services that other teams already depend on.",
       approach:
-        "I'm adding reinstatement processing to 8 Spring Boot microservices. Cases are stored in DynamoDB as they come in, processed asynchronously through SQS, and sent on through encrypted callbacks. Each API I change still accepts the requests it accepted before. A configurable rule skips document checks the policy already passed when it was first issued. I test the whole flow with JUnit and Mockito.",
+        "I extended 15 APIs across 7 microservices, including document management, policy administration, payment status, cancellation and the data push to the core policy system. I added the reinstatement inputs to the medical, financial and risk rules, built the decision flows, and added validation for the new document types and mandatory fields.",
       outcome:
-        "This is still in progress, and I'm shipping it one service at a time. Because of that rule, a reinstatement case that cleared its document checks at issuance won't be checked again.",
+        "The work is still in progress. Alongside it I fix production and test-environment defects, such as policies stuck at an underwriting step or a premium hold applied when the funds were enough, and I patch security issues that scans find in libraries like Tomcat, Netty, Spring and Jackson.",
+      flows: [
+        {
+          title: "How a reinstatement case moves",
+          steps: [
+            "The workflow system sends a reinstatement request, and a case is opened for underwriting.",
+            "Medical, financial, risk and proposal rules run on the case.",
+            "A decision comes back: clear the case, refer it, or make a counter offer.",
+            "Payment and fund checks run.",
+            "The result goes to the core policy system, and a callback tells the workflow system.",
+          ],
+        },
+        {
+          title: "AI underwriting call, in design",
+          steps: [
+            "Check the mandatory fields and create a correlation ID.",
+            "Upload the documents to S3 and send the AI service the data with the S3 paths.",
+            "The AI service acknowledges at once. A temporary failure is retried with the same correlation ID.",
+            "The result arrives later on SQS, is matched by correlation ID, and duplicates are ignored.",
+            "The decision goes back to the workflow system in a callback.",
+          ],
+        },
+      ],
+      points: [
+        "The AI service assesses each proposal from a request of over 1,000 fields, which is why the call is split into an instant acknowledgement and a later result.",
+        "I also helped design an AI face-match check that compares customer photos with their identity documents.",
+        "I plan releases that span several services and trace production issues through CloudWatch and OpenSearch logs.",
+      ],
     },
   },
   {

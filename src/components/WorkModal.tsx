@@ -109,6 +109,17 @@ export default function WorkModal({
             )
         )}
 
+        {item.caseStudy.flows?.map((flow) => (
+          <div key={flow.title} className="wm-block">
+            <h4 className="wm-block-title">{flow.title}</h4>
+            <ol className="wm-flow">
+              {flow.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </div>
+        ))}
+
         {item.caseStudy.points && (
           <div className="wm-points">
             {item.caseStudy.points.map((point) => (

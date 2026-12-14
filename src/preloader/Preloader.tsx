@@ -74,7 +74,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
     const step = () => {
       setIndex(i);
       progress.set((i + 1) / GREETINGS.length);
-      const d = i === 0 ? 440 : Math.max(140, 310 - i * 14);
+      const d = i === 0 ? 380 : 240;
       i += 1;
       if (i < GREETINGS.length) {
         t = window.setTimeout(step, d);

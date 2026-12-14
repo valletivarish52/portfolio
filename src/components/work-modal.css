@@ -95,6 +95,44 @@
   max-width: 62ch;
 }
 
+.wm-flow {
+  margin-top: 14px;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 0;
+}
+
+.wm-flow li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 16px 40px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #c9c9c4;
+}
+
+.wm-flow li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+/* Thin rail joining the steps. */
+.wm-flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 22px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--line);
+}
+
 .wm-points {
   margin-top: 18px;
   display: flex;
