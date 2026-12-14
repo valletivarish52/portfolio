@@ -138,6 +138,11 @@
   object-position: top left;
 }
 
+.work-actions {
+  display: flex;
+  gap: 28px;
+}
+
 a.work-case {
   display: inline-block;
   text-decoration: none;

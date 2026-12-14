@@ -112,9 +112,16 @@ function WorkCard({ p, onOpen }: { p: WorkItem; onOpen: () => void }) {
             Visit live site ↗
           </a>
         ) : (
-          <button className="work-case" onClick={onOpen}>
-            Detailed work
-          </button>
+          <div className="work-actions">
+            <button className="work-case" onClick={onOpen}>
+              Detailed work
+            </button>
+            {p.link?.includes("github.com") && (
+              <a className="work-case" href={p.link} target="_blank" rel="noreferrer">
+                GitHub ↗
+              </a>
+            )}
+          </div>
         )}
       </motion.div>
     </article>
