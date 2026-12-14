@@ -1,4 +1,4 @@
-import{r as Xs,j as Lo}from"./index-CovhACOg.js";/**
+import{r as Xs,j as Lo}from"./index-QYUDDXAR.js";/**
  * @license
  * Copyright 2010-2024 Three.js Authors
  * SPDX-License-Identifier: MIT
