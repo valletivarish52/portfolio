@@ -99,6 +99,7 @@ export default function Hero({ ready }: { ready: boolean }) {
           {line(PROFILE.firstName, 0.35)}
           {line(surname, 0.45, true)}
         </h1>
+        <div className="hero-foot">
         <motion.p
           className="hero-sub"
           initial={reduce ? false : { opacity: 0, y: 24 }}
@@ -118,6 +119,7 @@ export default function Hero({ ready }: { ready: boolean }) {
             View selected work
           </motion.a>
         </Magnetic>
+        </div>
       </motion.div>
     </header>
   );

@@ -260,6 +260,8 @@ h2 {
 }
 
 .nav-mark {
+  padding-inline: 4px;
+  margin-inline: -4px;
   font-weight: 700;
   font-size: 15px;
   letter-spacing: -0.02em;
@@ -282,12 +284,14 @@ h2 {
   font-size: 10.5px;
   color: rgba(255, 255, 255, 0.65);
   cursor: pointer;
-  transition: color 0.25s ease, border-color 0.25s ease;
+  box-shadow: inset 0 0 0 0 var(--ink);
+  transition: color 0.3s ease, border-color 0.3s ease, box-shadow 0.35s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .nav-palette:hover {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.4);
+  color: var(--bg);
+  border-color: var(--ink);
+  box-shadow: inset 0 -2em 0 0 var(--ink);
 }
 
 @media (max-width: 900px) {
@@ -325,6 +329,9 @@ a.nav-status:hover {
 }
 
 .nav-links a {
+  /* 24px hit area without moving the text or the active underline. */
+  padding-top: 8px;
+  margin-top: -8px;
   color: rgba(255, 255, 255, 0.65);
   transition: color 0.25s ease;
 }
@@ -367,7 +374,9 @@ a.nav-status:hover {
 }
 
 .hero-name {
-  font-size: clamp(3.2rem, 12.5vw, 10.5rem);
+  /* VALLETI is ~3.7em wide: 21vw fills the container, the vh cap keeps
+     name + tagline inside one screen on short laptops. */
+  font-size: clamp(3.2rem, min(21vw, 31vh), 21rem);
   font-weight: 650;
   line-height: 0.94;
   letter-spacing: -0.04em;
@@ -403,8 +412,16 @@ a.nav-status:hover {
   animation-play-state: paused;
 }
 
-.hero-sub {
+.hero-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  flex-wrap: wrap;
   margin-top: 36px;
+}
+
+.hero-sub {
   max-width: 44ch;
   font-size: clamp(1rem, 1.4vw, 1.15rem);
   line-height: 1.6;
@@ -413,7 +430,6 @@ a.nav-status:hover {
 
 .hero-cta {
   display: inline-block;
-  margin-top: 40px;
   font-size: 15px;
   font-weight: 500;
   color: var(--ink);
@@ -427,6 +443,34 @@ a.nav-status:hover {
 
 .hero-cta:hover {
   color: var(--accent);
+}
+
+/* Underlined links answer the pointer by redrawing their line: it leaves to
+   the right, then draws back in from the left. */
+.hero-cta:hover,
+.work-case:hover,
+.about-dsa a:hover {
+  animation: line-redraw 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes line-redraw {
+  0% { background-size: 100% 1px; background-position: 100% 100%; }
+  50% { background-size: 0% 1px; background-position: 100% 100%; }
+  50.1% { background-size: 0% 1px; background-position: 0 100%; }
+  100% { background-size: 100% 2px; background-position: 0 100%; }
+}
+
+.hero-cta:hover,
+.work-case:hover {
+  background-size: 100% 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta:hover,
+  .work-case:hover,
+  .about-dsa a:hover {
+    animation: none;
+  }
 }
 
 /* ---------- shared reveals ---------- */
@@ -535,4 +579,23 @@ a.nav-status:hover {
   .nav-links { gap: 16px; }
   .nav-links > a:not(.nav-status) { display: none; }
   .nav-burger { display: block; }
+  .hero-name { font-size: 24vw; }
+
+  /* Taller hit areas for thumbs; the negative margin keeps the layout. */
+  .nav-burger,
+  .nav-mark,
+  .nav-status {
+    padding-block: 14px;
+    margin-block: -14px;
+  }
+
+  .hero-cta {
+    padding-top: 12px;
+    margin-top: -12px;
+  }
+
+  .about-dsa a {
+    display: inline-block;
+    padding-top: 8px;
+  }
 }

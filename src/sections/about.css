@@ -57,6 +57,11 @@
 .about-dsa a {
   color: #c9c9c4;
   text-decoration: none;
+  padding-bottom: 2px;
+  background-image: linear-gradient(rgba(242, 242, 239, 0.35), rgba(242, 242, 239, 0.35));
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: 0 100%;
   transition: color 0.25s ease;
 }
 
@@ -182,6 +187,7 @@
   }
 
   .about-certs li a {
+    padding-block: 4px;
     grid-column: 1 / -1;
   }
 
@@ -233,7 +239,17 @@
     grid-template-columns: 1fr;
   }
 
+  /* Lazy images have no height until they load; reserve their boxes. */
+  .about-award-media img {
+    height: auto;
+  }
+
+  .about-award-media img:first-child {
+    aspect-ratio: 1210 / 600;
+  }
+
   .about-award-media img:last-child {
+    aspect-ratio: 1;
     max-height: 420px;
   }
 }

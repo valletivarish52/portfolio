@@ -80,6 +80,8 @@ export interface WorkItem {
   preview?: string;
   /** Screenshot shown while the live preview loads. */
   poster?: string;
+  /** Vertical phone recording shown in place of the flow-field art. */
+  video?: string;
 }
 
 export const WORK: WorkItem[] = [
@@ -165,6 +167,27 @@ export const WORK: WorkItem[] = [
     link: "https://nexstopp.com/",
     preview: "https://nexstopp.com/",
     poster: "images/hrvoice.jpg",
+  },
+  {
+    name: "Spot",
+    kind: "City app for plans and dating · Personal project",
+    desc: "Spot is an app for meeting people in your own city, with two modes. In Friends you join plans that have a fixed number of spots and chat in live rooms by area. In Dating you match with someone and invite them to a real place and time from the chat.",
+    stack: ["Next.js", "TypeScript", "MongoDB", "MapLibre GL", "Playwright"],
+    year: "2026",
+    seed: 389,
+    tint: "232, 92, 120",
+    video: "images/spot.mp4",
+    poster: "images/spot-poster.jpg",
+    caseStudy: {
+      overview:
+        "I've built Spot on my own since June 2026, across 133 commits. It runs on Next.js and MongoDB, with maps from MapLibre and OpenStreetMap.",
+      problem:
+        "Most social apps keep people scrolling. I wanted one where every screen leads to meeting someone: a plan with a start time and a seat count, a room for the area you're in, or a date with a place and time already picked.",
+      approach:
+        "Every feature ships in code but is switched on from a founder console, with no deploy. There are about 40 feature flags, and each one resolves in order from user to cohort, neighbourhood, city and then global, with percentage rollouts. Categories, filters and copy live in JSON config that is validated with Zod and versioned, so a new category shows up across the app without a code change.",
+      outcome:
+        "Both modes work end to end. Vitest covers flag resolution and config validation, and Playwright runs the core flows against a database snapshot that is restored when the run ends.",
+    },
   },
   {
     name: "Guardian Life Assurance",

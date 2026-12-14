@@ -25,10 +25,11 @@ function SitePreview({ url, label, poster }: { url: string; label: string; poste
   const host = new URL(url).host;
   return (
     <div className="site-preview">
-      <a className="site-preview-bar" href={url} target="_blank" rel="noreferrer" aria-label={`Open ${label} in a new tab`}>
+      <a className="site-preview-bar" href={url} target="_blank" rel="noreferrer">
         <i /><i /><i />
         <span>{host}</span>
         <b aria-hidden="true">Open ↗</b>
+        <span className="sr-only">, opens {label} in a new tab</span>
       </a>
       <div className="site-preview-view" ref={box}>
         {/* A screenshot shows at once; the live site fades in over it after it
@@ -57,6 +58,36 @@ function SitePreview({ url, label, poster }: { url: string; label: string; poste
   );
 }
 
+/** Plays only while on screen; under reduced motion it stays on the poster. */
+function PhoneVideo({ src, poster, label }: { src: string; poster?: string; label: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || reduce) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }, { threshold: 0.25 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [reduce]);
+  const base = import.meta.env.BASE_URL;
+  return (
+    <video
+      ref={ref}
+      className="work-video"
+      src={`${base}${src}`}
+      poster={poster ? `${base}${poster}` : undefined}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-label={`${label} app screen recording`}
+    />
+  );
+}
+
 function WorkCard({ p, onOpen }: { p: WorkItem; onOpen: () => void }) {
   const reduce = useReducedMotion();
 
@@ -78,6 +109,8 @@ function WorkCard({ p, onOpen }: { p: WorkItem; onOpen: () => void }) {
         >
           {p.preview ? (
             <SitePreview url={p.preview} label={p.name} poster={p.poster} />
+          ) : p.video ? (
+            <PhoneVideo src={p.video} poster={p.poster} label={p.name} />
           ) : (
             <FlowField seed={p.seed} tint={p.tint} label={p.name} />
           )}

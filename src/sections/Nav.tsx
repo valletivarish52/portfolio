@@ -102,7 +102,7 @@ export default function Nav({ ready }: { ready: boolean }) {
           <button
             className="nav-palette"
             title="Command palette"
-            aria-label="Open command palette"
+            aria-label="⌘K, open command palette"
             onClick={() => window.dispatchEvent(new Event("vv:palette"))}
           >
             ⌘K
