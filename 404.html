@@ -25,7 +25,11 @@
         text-decoration: none;
         font-weight: 600;
         font-size: 14px;
+        display: inline-block;
+        transition: transform 0.3s cubic-bezier(0.65, 0, 0.35, 1), background 0.3s ease;
       }
+      a:hover { background: #f2f2ef; transform: translateY(-2px); }
+      a:focus-visible { outline: 2px solid #cde64b; outline-offset: 3px; }
     </style>
   </head>
   <body>
