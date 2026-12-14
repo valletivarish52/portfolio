@@ -244,7 +244,19 @@ h2 {
   align-items: center;
   justify-content: space-between;
   padding: 22px clamp(20px, 4vw, 48px);
-  mix-blend-mode: difference;
+  border-bottom: 1px solid transparent;
+  transition:
+    padding 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.nav.scrolled {
+  padding-block: 14px;
+  background-color: rgba(11, 11, 11, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom-color: var(--line);
 }
 
 .nav-mark {
@@ -317,8 +329,17 @@ a.nav-status:hover {
   transition: color 0.25s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a[aria-current] {
   color: #fff;
+}
+
+.nav-links a[aria-current] {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  padding-bottom: 3px;
 }
 
 /* ---------- hero ---------- */

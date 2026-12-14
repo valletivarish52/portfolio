@@ -48,6 +48,7 @@ export default function Experience() {
                 </h3>
                 <span className="exp-role-period">{role.period}</span>
               </div>
+              <p className="exp-role-meta">{role.meta}</p>
               <p className="exp-role-summary">{role.summary}</p>
             </motion.div>
           ))}

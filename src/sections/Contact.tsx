@@ -59,37 +59,45 @@ function SiteFooter() {
   const ext = { target: "_blank", rel: "noreferrer" };
   return (
     <footer className="site-footer">
-      <div className="footer-cols">
-        <div>
-          <p className="footer-label">Elsewhere</p>
-          <a href={PROFILE.links.github} {...ext}>GitHub ↗</a>
-          <a href={PROFILE.links.linkedin} {...ext}>LinkedIn ↗</a>
-          <a href={PROFILE.links.leetcode} {...ext}>LeetCode ↗</a>
+      <div className="footer-top">
+        <div className="footer-brand">
+          <p className="footer-name">Varish Valleti</p>
+          <p className="footer-bio">
+            I build backend systems for Axis Max Life's policy platforms at Monocept.
+          </p>
+          <p className="footer-now">
+            <i aria-hidden="true" />
+            <span>
+              <HyderabadClock /> in Hyderabad · open to full-time backend roles
+            </span>
+          </p>
         </div>
-        <div>
-          <p className="footer-label">Direct</p>
-          <a href={`mailto:${PROFILE.email}`}>Email</a>
-          <a href={`tel:${PROFILE.phone.replace(/ /g, "")}`}>{PROFILE.phone}</a>
-          <a href={`${import.meta.env.BASE_URL}${RESUME_FILE}`} download>Résumé ↓</a>
-        </div>
-        <div>
-          <p className="footer-label">Local time</p>
-          <span className="footer-now">
-            <i aria-hidden="true" /> <HyderabadClock />
-          </span>
-          <span>Hyderabad, India</span>
-        </div>
-        <div>
-          <p className="footer-label">This site</p>
-          <span>Designed and built by me in React and TypeScript.</span>
-          <a href="https://github.com/valletivarish52/portfolio" {...ext}>Source ↗</a>
-          <a href="#top" onClick={toTop}>Back to top ↑</a>
-        </div>
+
+        <nav className="footer-cols" aria-label="Footer">
+          <div>
+            <p className="footer-label">Elsewhere</p>
+            <a href={PROFILE.links.github} {...ext}>GitHub ↗</a>
+            <a href={PROFILE.links.linkedin} {...ext}>LinkedIn ↗</a>
+            <a href={PROFILE.links.leetcode} {...ext}>LeetCode ↗</a>
+          </div>
+          <div>
+            <p className="footer-label">Direct</p>
+            <a href={`mailto:${PROFILE.email}`}>Email</a>
+            <a href={`tel:${PROFILE.phone.replace(/ /g, "")}`}>Call</a>
+            <a href={`${import.meta.env.BASE_URL}${RESUME_FILE}`} download>Résumé ↓</a>
+          </div>
+          <div>
+            <p className="footer-label">Site</p>
+            <a href="#work">Work</a>
+            <a href="https://github.com/valletivarish52/portfolio" {...ext}>Source ↗</a>
+            <a href="#top" onClick={toTop}>Back to top ↑</a>
+          </div>
+        </nav>
       </div>
 
       <div className="footer-base">
         <span>© 2026 Varish Valleti</span>
-        <span>Updated {__BUILD_DATE__}</span>
+        <span>Designed and built by me in React and TypeScript · Updated {__BUILD_DATE__}</span>
       </div>
 
       <div className="footer-mark" aria-hidden="true">
@@ -117,7 +125,7 @@ export default function Contact() {
     <section id="contact" className="contact">
       <div className="container">
         <p className="contact-status">
-          Open to full-time backend roles.
+          Open to full-time backend roles. I'm in Hyderabad and open to relocating.
         </p>
         <div className="h2-mask">
           <motion.h2

@@ -5,7 +5,7 @@ export const PROFILE = {
   role: "Backend Engineer, Insurance Platforms",
   availability: "Open to work",
   tagline:
-    "I have spent 2+ years at Monocept building Axis Max Life's policy platforms. I reduced the slowest policy searches from 15 seconds to under 3.",
+    "I've spent over two years at Monocept building Axis Max Life's policy platforms. The slowest policy searches used to take 15 seconds; I got them under 3.",
   location: "Hyderabad, India",
   email: "varishvalleti52@gmail.com",
   phone: "+91 8919504427",
@@ -25,17 +25,17 @@ export const ACHIEVEMENTS = [
   {
     stat: "3000+",
     dir: "records restored",
-    label: "I resolved a live data-mapping incident on the policy platform.",
+    label: "I fixed a live data-mapping bug and restored the affected policies.",
   },
   {
     stat: "50%",
     dir: "fewer errors",
-    label: "A team initiative I contributed to halved production exceptions.",
+    label: "My team halved production exceptions, and I was part of that work.",
   },
   {
     stat: "600+",
     dir: "findings resolved",
-    label: "I fixed SonarQube code-quality findings across the codebase.",
+    label: "I cleared SonarQube code-quality issues across the codebase.",
   },
 ];
 
@@ -43,18 +43,18 @@ export const EXPERIENCE = [
   {
     company: "Monocept",
     role: "Software Engineer",
-    meta: "Client: Axis Max Life Insurance · Dolphin and MPro",
-    period: "May 2024 - Present",
+    meta: "Client: Axis Max Life Insurance · Hyderabad",
+    period: "Nov 2024 - Present",
     summary:
-      "I built the product onboarding and policy search systems on MPro, and I am now integrating policy reinstatement across eight services on Dolphin. New products launch without a code release, the slowest searches answer in under 3 seconds instead of 15, and I own my systems in production.",
-    points: [
-      "Integrating policy-reinstatement processing into 8 Spring Boot microservices, propagating new case parameters through 15 downstream callback APIs with backward-compatible validation.",
-      "Building reinstatement persistence and retrieval in DynamoDB across ingestion, asynchronous SQS processing and encrypted downstream callbacks, with JUnit and Mockito coverage.",
-      "Implementing a configurable rule-engine exemption that skips document checks already cleared at original issuance, eliminating redundant re-verification.",
-      "Engineered configuration-driven onboarding spanning 12 retail products and group insurance, converting Excel-based business rules into JSON configuration and eliminating 3-4 database calls per policy.",
-      "Developed rate-limited partner APIs exposing premium and benefit calculations and generating benefit-illustration PDFs for fintech and aggregator platforms.",
-      "Designed secure policy retrieval with Redis-based OTP authentication, prefilling 90% of a 6-stage customer journey.",
-    ],
+      "I built the systems Axis Max Life uses to set up new insurance products and to search policies. Now I'm adding policy reinstatement, the process that brings a lapsed policy back, to eight services. New products launch without a code release, the slowest searches take under 3 seconds instead of 15, and I look after my own systems in production.",
+  },
+  {
+    company: "Monocept",
+    role: "Software Intern",
+    meta: "Remote",
+    period: "May 2024 - Nov 2024",
+    summary:
+      "I built a banking application on Spring Boot and MySQL with JWT-secured REST APIs and role-based access. It handles fund transfers with balance checks, paginated transaction history, and PDF passbooks sent by email.",
   },
 ];
 
@@ -77,26 +77,28 @@ export interface WorkItem {
   link?: string;
   /** Live site shown as an embedded preview in place of the flow-field art. */
   preview?: string;
+  /** Screenshot shown while the live preview loads. */
+  poster?: string;
 }
 
 export const WORK: WorkItem[] = [
   {
-    name: "MPro",
-    kind: "Insurance onboarding platform · Axis Max Life",
+    name: "Insurance policy onboarding",
+    kind: "Client work for Axis Max Life · Monocept",
     desc: "Axis Max Life launches and issues insurance policies on this platform. I converted its product rules into configuration, removed 3 to 4 database calls from every policy, and reduced the slowest searches from 15 seconds to under 3.",
-    stack: ["Spring Boot", "Coherent Spark", "AWS S3", "CloudFront", "Redis"],
+    stack: ["Spring Boot", "MongoDB", "AWS S3", "CloudFront", "Redis"],
     year: "2025",
     seed: 47,
     tint: "205, 230, 75",
     caseStudy: {
       overview:
-        "MPro is Axis Max Life's policy issuance platform. I work across product onboarding, policy retrieval and partner integrations, with end-to-end production ownership.",
+        "This is the platform Axis Max Life uses to issue policies. I work on product onboarding, policy retrieval and partner integrations, and I look after what I build once it is in production.",
       problem:
         "Product rules lived in code and the database, so every new insurance product needed a release, and each policy spent 3 to 4 database calls on plan assignment alone. The slowest policy searches scanned entire collections and took up to 15 seconds.",
       approach:
-        "I converted the Excel business rules into JSON configuration served from S3 behind CloudFront and rebuilt onboarding config-first across retail and group insurance. For search, I replaced full-collection scans with MongoDB nested-document indexing and ran the external API calls concurrently. Policy retrieval sits behind Redis-backed OTP verification.",
+        "I turned the Excel business rules into JSON configuration, served from S3 through CloudFront, and rebuilt onboarding for retail and group insurance so it reads that configuration instead of code. For search, I replaced full-collection scans with MongoDB nested-document indexes and made the external API calls run in parallel. Customers retrieve a policy after an OTP check that runs on Redis.",
       outcome:
-        "All 12 products now launch through configuration without a code release, every policy requires 3 to 4 fewer database calls, and the slowest searches answer in under 3 seconds instead of 15. The modernization program these migrations belonged to nearly halved new-product delivery timelines.",
+        "All 12 products now launch through configuration, with no code release. Every policy makes 3 to 4 fewer database calls, and the slowest searches return in under 3 seconds instead of 15. The wider modernization program this work was part of nearly halved the time it takes to launch a new product.",
       points: [
         "I developed rate-limited partner APIs that expose premium and benefit calculations and generate benefit-illustration PDFs for fintech and aggregator platforms.",
         "I own these systems in production, from hotfixes through CI/CD and monitoring across GitLab, Jenkins, Kibana and CloudWatch.",
@@ -105,20 +107,20 @@ export const WORK: WorkItem[] = [
     },
   },
   {
-    name: "Dolphin",
-    kind: "Policy reinstatement · Axis Max Life",
-    desc: "Axis Max Life restores lapsed policies through this event-driven platform. I am integrating reinstatement across 8 services and delivering changes through 15 downstream APIs while every existing integration keeps working.",
+    name: "Lapsed policy reinstatement",
+    kind: "Client work for Axis Max Life · Monocept · In progress",
+    desc: "Axis Max Life uses this event-driven platform to bring lapsed policies back. I'm adding reinstatement to 8 services and passing the new data through 15 downstream APIs without breaking any integration that already uses them.",
     stack: ["Java", "Spring Boot", "DynamoDB", "SQS", "Microservices"],
     year: "2026",
     seed: 521,
     tint: "127, 224, 195",
     caseStudy: {
       problem:
-        "Restoring a lapsed policy touches far more than one service. The new case information must reach 8 backend services and 15 downstream callback APIs, and none of them can break for the integrations that already depend on them.",
+        "Bringing back a lapsed policy involves many services. The new case details have to reach 8 backend services and 15 downstream callback APIs, and other teams' integrations already depend on every one of those APIs.",
       approach:
-        "I am integrating reinstatement processing into 8 Spring Boot microservices, with DynamoDB persistence across ingestion, asynchronous SQS processing and encrypted downstream callbacks. Every API I touch keeps backward-compatible validation, and a configurable rule-engine exemption skips document checks that were already cleared at original issuance. I test the whole flow with JUnit and Mockito.",
+        "I'm adding reinstatement processing to 8 Spring Boot microservices. Cases are stored in DynamoDB as they come in, processed asynchronously through SQS, and sent on through encrypted callbacks. Each API I change still accepts the requests it accepted before. A configurable rule skips document checks the policy already passed when it was first issued. I test the whole flow with JUnit and Mockito.",
       outcome:
-        "In progress, shipping service by service. The rule-engine exemption eliminates redundant document re-verification for every reinstatement case already cleared at issuance.",
+        "This is still in progress, and I'm shipping it one service at a time. Because of that rule, a reinstatement case that cleared its document checks at issuance won't be checked again.",
     },
   },
   {
@@ -132,11 +134,12 @@ export const WORK: WorkItem[] = [
     caseStudy: {},
     link: "https://nexstopp.com/",
     preview: "https://nexstopp.com/",
+    poster: "images/hrvoice.jpg",
   },
   {
     name: "Guardian Life Assurance",
     kind: "Personal project · Full-stack insurance system",
-    desc: "I engineered a complete insurance management system where policies move through automated workflows and every role receives exactly the access it needs. Analytics dashboards sit on top.",
+    desc: "I built an insurance management system where policies move through their lifecycle automatically and each user role can only reach what it is allowed to. It also has analytics dashboards.",
     stack: ["Spring Boot", "React", "MySQL", "Spring Security"],
     year: "2024",
     seed: 172,
@@ -145,27 +148,27 @@ export const WORK: WorkItem[] = [
       problem:
         "Insurance operations usually span disconnected tools: one system for policies, another for claims, spreadsheets for reporting, and no consistent access control across them.",
       approach:
-        "I built one full-stack system on Spring Boot, React and MySQL. Spring Security and JWT handle role-based access, policy lifecycle workflows run automatically from proposal onward, and indexed queries keep the reporting layer fast.",
+        "I built one system on Spring Boot, React and MySQL. Spring Security and JWT control what each role can access, a policy moves through its workflow automatically from the proposal stage, and indexed queries keep the reports fast.",
       outcome:
-        "The result is a working product that covers policies, customers and analytics dashboards, and the reports stay fast as the data grows.",
+        "It handles policies, customers and analytics dashboards in one place, and the reports stay fast as the data grows.",
     },
     link: "https://github.com/valletivarish/guardian_life_assurance",
   },
   {
     name: "Buyzaar Product MS",
     kind: "E-commerce microservice",
-    desc: "I built this product catalog service for an online store to deploy and scale on its own behind an API gateway.",
+    desc: "I built the product catalog service for an online store so it can be deployed and scaled on its own, behind an API gateway.",
     stack: ["Java", "Spring Boot", "Microservices"],
     year: "2026",
     seed: 233,
     tint: "230, 179, 102",
     caseStudy: {
       problem:
-        "When catalog logic is tangled into a monolith, it cannot scale or ship independently of the rest of the store.",
+        "When the catalog lives inside a monolith, you can't scale it or release it without the rest of the store.",
       approach:
-        "I extracted the product domain into its own Spring Boot service, with REST APIs for catalog operations and configuration externalized to a config server. It is designed to sit behind an API gateway.",
+        "I moved the product domain into its own Spring Boot service with REST APIs for catalog operations, and its configuration comes from a config server. It is built to run behind an API gateway.",
       outcome:
-        "The service deploys on its own and slots into a gateway-fronted setup alongside cart and order services.",
+        "The service deploys on its own and sits behind the gateway next to the cart and order services.",
     },
     link: "https://github.com/valletivarish/buyzaar-product-ms",
   },
@@ -206,4 +209,4 @@ export const CERTS = [
 ];
 
 export const AWARD =
-  "Excellence Award FY25-26 from Axis Max Life Insurance, with senior-leadership recognition for a 12-product modernization program that nearly halved new-product delivery timelines.";
+  "Axis Max Life Insurance gave me its Excellence Award for FY25-26. Senior leadership recognised my work on a 12-product modernization program that nearly halved the time it takes to launch a new product.";

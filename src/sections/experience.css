@@ -72,6 +72,13 @@
   white-space: nowrap;
 }
 
+.exp-role-meta {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--mut);
+}
+
 .exp-role-summary {
   margin-top: 14px;
   max-width: 62ch;

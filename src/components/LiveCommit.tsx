@@ -35,7 +35,8 @@ export default function LiveCommit({ repo }: { repo: string }) {
       .catch(() => {});
   }, [repo]);
 
-  if (!date) return null;
+  // A stale date reads as inactivity, so only show recent commits.
+  if (!date || Date.now() - new Date(date).getTime() > 30 * 86400000) return null;
   // span, not p: also rendered inline inside paragraphs
   return (
     <span className="work-live">

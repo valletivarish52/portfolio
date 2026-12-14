@@ -11,9 +11,10 @@ const EASE_CURTAIN: [number, number, number, number] = [0.87, 0, 0.13, 1];
 
 const PREVIEW_W = 1280;
 
-function SitePreview({ url, label }: { url: string; label: string }) {
+function SitePreview({ url, label, poster }: { url: string; label: string; poster?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
+  const [live, setLive] = useState(false);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -30,11 +31,23 @@ function SitePreview({ url, label }: { url: string; label: string }) {
         <b aria-hidden="true">Open ↗</b>
       </a>
       <div className="site-preview-view" ref={box}>
+        {/* A screenshot shows at once; the live site fades in over it after it
+            loads and finishes its own intro animation. */}
+        {poster && (
+          <img
+            className="site-preview-poster"
+            src={`${import.meta.env.BASE_URL}${poster}`}
+            alt=""
+            aria-hidden="true"
+          />
+        )}
         {scale > 0 && (
           <iframe
             src={url}
             title={`${label} live preview`}
             loading="lazy"
+            onLoad={() => window.setTimeout(() => setLive(true), 1800)}
+            className={live || !poster ? "live" : undefined}
             sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
             style={{ width: PREVIEW_W, height: `${100 / scale}%`, transform: `scale(${scale})` }}
           />
@@ -64,7 +77,7 @@ function WorkCard({ p, onOpen }: { p: WorkItem; onOpen: () => void }) {
           transition={{ duration: 0.7, ease: EASE_CURTAIN }}
         >
           {p.preview ? (
-            <SitePreview url={p.preview} label={p.name} />
+            <SitePreview url={p.preview} label={p.name} poster={p.poster} />
           ) : (
             <FlowField seed={p.seed} tint={p.tint} label={p.name} />
           )}
@@ -100,7 +113,7 @@ function WorkCard({ p, onOpen }: { p: WorkItem; onOpen: () => void }) {
           </a>
         ) : (
           <button className="work-case" onClick={onOpen}>
-            Case study
+            Detailed work
           </button>
         )}
       </motion.div>

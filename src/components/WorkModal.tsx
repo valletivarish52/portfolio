@@ -66,7 +66,7 @@ export default function WorkModal({
         className="wm-panel"
         role="dialog"
         aria-modal="true"
-        aria-label={`${item.name} case study`}
+        aria-label={`${item.name} detailed work`}
         data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
         initial={{ opacity: 0, y: 44, scale: 0.98 }}

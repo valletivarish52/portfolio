@@ -18,6 +18,30 @@ export default function Nav({ ready }: { ready: boolean }) {
   const [greet, setGreet] = useState<number | null>(null);
   const greetStep = useRef(0);
   const greetTimer = useRef(0);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(`#${e.target.id}`);
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    // #top (the hero) has no nav link, so reaching it clears the highlight.
+    for (const href of ["#top", ...SECTIONS.map(([h]) => h)]) {
+      const el = document.querySelector(href);
+      if (el) io.observe(el);
+    }
+    return () => io.disconnect();
+  }, [ready]);
 
   const onMarkClick = () => {
     greetStep.current = (greetStep.current + 1) % (GREETINGS.length - 1);
@@ -47,7 +71,7 @@ export default function Nav({ ready }: { ready: boolean }) {
   return (
     <>
       <motion.nav
-        className="nav"
+        className={`nav${scrolled ? " scrolled" : ""}`}
         initial={{ opacity: 0, y: -12 }}
         animate={ready ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.7, delay: 0.5, ease: EASE }}
@@ -61,7 +85,7 @@ export default function Nav({ ready }: { ready: boolean }) {
             {PROFILE.availability}
           </a>
           {SECTIONS.map(([href, label]) => (
-            <a key={href} href={href}>
+            <a key={href} href={href} aria-current={active === href ? "true" : undefined}>
               {label}
             </a>
           ))}

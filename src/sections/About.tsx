@@ -6,7 +6,7 @@ import LiveCommit from "../components/LiveCommit";
 import "./about.css";
 
 const STATEMENT =
-  "My work spans two Axis Max Life platforms: MPro's policy onboarding and search, and Dolphin's event-driven reinstatement flows. I care about the paths users never see: the query plan, the cache hit, the failed retry.";
+  "I work on Axis Max Life's policy platforms: setting up new insurance products, searching policies, and bringing lapsed policies back. Most of my time goes into the parts customers never see, like slow queries and what happens when a call fails.";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const CURTAIN: [number, number, number, number] = [0.87, 0, 0.13, 1];
@@ -99,7 +99,7 @@ export default function About() {
               {STACK_LINE}
             </motion.p>
             <motion.p className="about-dsa" {...fadeUp(0.15)}>
-              Daily DSA practice on{" "}
+              DSA practice on{" "}
               <a href={PROFILE.links.leetcode} target="_blank" rel="noreferrer">
                 LeetCode
               </a>
@@ -117,17 +117,22 @@ export default function About() {
 
           <motion.figure
             className="about-photo"
-            initial={reduce ? false : { clipPath: "inset(100% 0 0 0)" }}
-            whileInView={reduce ? undefined : { clipPath: "inset(0% 0 0 0)" }}
+            initial={reduce ? false : "hidden"}
+            whileInView={reduce ? undefined : "show"}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.9, ease: CURTAIN }}
           >
-            <img
+            {/* The curtain clips the image, not the figure: a fully clipped
+                figure never reports itself in view, so it would stay hidden. */}
+            <motion.img
               src={`${BASE}images/varish.jpg`}
               alt="Portrait of Varish Valleti"
-              loading="lazy"
               width="434"
               height="512"
+              variants={{
+                hidden: { clipPath: "inset(100% 0 0 0)" },
+                show: { clipPath: "inset(0% 0 0 0)" },
+              }}
+              transition={{ duration: 0.9, ease: CURTAIN }}
             />
           </motion.figure>
         </div>
