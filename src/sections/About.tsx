@@ -1,5 +1,7 @@
+import { useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { AWARD, EDUCATION, PROFILE, STACK_LINE } from "../data/content";
+import { AWARD, CERTS, EDUCATION, PROFILE, STACK_LINE } from "../data/content";
 import LiveCommit from "../components/LiveCommit";
 import "./about.css";
 
@@ -9,6 +11,48 @@ const STATEMENT =
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const CURTAIN: [number, number, number, number] = [0.87, 0, 0.13, 1];
 const BASE = import.meta.env.BASE_URL;
+
+function CertList() {
+  const [hover, setHover] = useState<string | null>(null);
+  const card = useRef<HTMLDivElement>(null);
+
+  const move = (e: React.MouseEvent) => {
+    const el = card.current;
+    if (!el) return;
+    const w = el.offsetWidth;
+    const x = e.clientX + 24 + w > window.innerWidth ? e.clientX - 24 - w : e.clientX + 24;
+    el.style.translate = `${x}px ${e.clientY - 90}px`;
+  };
+
+  return (
+    <>
+      <ul onMouseMove={move} onMouseLeave={() => setHover(null)}>
+        {CERTS.map((c) => (
+          <li key={c.url} onMouseEnter={() => setHover(c.img)}>
+            <a href={c.url} target="_blank" rel="noreferrer">
+              {c.name} <span aria-hidden="true">↗</span>
+            </a>
+            <span>{c.issuer}</span>
+            <span>{c.date}</span>
+          </li>
+        ))}
+      </ul>
+      {createPortal(
+        <div ref={card} className={`cert-peek${hover ? " on" : ""}`} aria-hidden="true">
+          {CERTS.map((c) => (
+            <img
+              key={c.img}
+              src={`${BASE}images/${c.img}`}
+              alt=""
+              className={c.img === hover ? "on" : undefined}
+            />
+          ))}
+        </div>,
+        document.body
+      )}
+    </>
+  );
+}
 
 export default function About() {
   const reduce = useReducedMotion();
@@ -95,6 +139,10 @@ export default function About() {
           <motion.p className="about-education" {...fadeUp(0.05)}>
             {EDUCATION.degree}, {EDUCATION.school}, {EDUCATION.period}
           </motion.p>
+          <motion.div className="about-certs" {...fadeUp(0.08)}>
+            <p className="about-certs-label">Certifications</p>
+            <CertList />
+          </motion.div>
           <div className="about-award-media">
             <motion.img
               src={`${BASE}images/award-ceremony.jpg`}

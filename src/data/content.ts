@@ -75,6 +75,8 @@ export interface WorkItem {
     points?: string[];
   };
   link?: string;
+  /** Live site shown as an embedded preview in place of the flow-field art. */
+  preview?: string;
 }
 
 export const WORK: WorkItem[] = [
@@ -120,21 +122,16 @@ export const WORK: WorkItem[] = [
     },
   },
   {
-    name: "Madad",
-    kind: "AI help desk · Personal project · Planned",
-    desc: "I am learning generative AI development with Spring AI, and Madad is the project I will build with it: an AI help desk that answers from real source material. The build begins in about a month, once I finish the course, and the code will be public from the first commit.",
-    stack: ["Spring AI", "Java", "Spring Boot"],
+    name: "HRVoice",
+    kind: "AI screening calls for hiring · Live product",
+    desc: "HRVoice phones job applicants, asks the hiring team's must-ask questions and sends back every answer with the recording, transcript and a summary. It is live and open for sign-up at nexstopp.com.",
+    stack: [],
     year: "2026",
-    seed: 318,
-    tint: "179, 156, 230",
-    caseStudy: {
-      problem:
-        "Help desks answer the same questions again and again, and the answers usually already exist in a company's own documents. Generative AI fits that problem well when it is built carefully.",
-      approach:
-        "Right now I am working through a generative AI course focused on Spring AI. Madad is where I will put that learning into practice, in Java, on the stack I already work in.",
-      outcome:
-        "Nothing is built yet, and I would rather say that plainly than pretend otherwise. I expect to start in about a month. This card will link to the repository once there is code to see.",
-    },
+    seed: 0,
+    tint: "205, 230, 75",
+    caseStudy: {},
+    link: "https://nexstopp.com/",
+    preview: "https://nexstopp.com/",
   },
   {
     name: "Guardian Life Assurance",
@@ -199,6 +196,14 @@ export const EDUCATION = {
   period: "2020 - 2024",
   note: "CGPA 7.9 · Hyderabad, India",
 };
+
+export const CERTS = [
+  { name: "Claude Certified Developer, Foundations", issuer: "Anthropic", date: "Dec 2026", url: "https://www.credly.com/badges/89418c1b-0d9c-49c8-97bc-2e51747f0739", img: "certs/claude.jpg" },
+  { name: "Master Microservices with Spring Boot and Spring Cloud", issuer: "Udemy", date: "Jul 2025", url: "https://www.udemy.com/certificate/UC-2cb47ef4-2dab-4019-a38e-e1c24551d128/", img: "certs/2cb47ef4-2dab-4019-a38e-e1c24551d128.jpg" },
+  { name: "Spring Boot and Apache Kafka, The Practical Guide", issuer: "Udemy", date: "Jul 2025", url: "https://www.udemy.com/certificate/UC-604918ec-2ee3-4254-bf17-9f95e33f3e4c/", img: "certs/604918ec-2ee3-4254-bf17-9f95e33f3e4c.jpg" },
+  { name: "SOLID Principles: Software Architecture and Design", issuer: "Udemy", date: "Jun 2025", url: "https://ude.my/UC-673c0fbc-7586-40e5-9078-4ed0ee912669", img: "certs/673c0fbc-7586-40e5-9078-4ed0ee912669.jpg" },
+  { name: "Application Security, The Complete Guide", issuer: "Udemy", date: "Jan 2025", url: "https://ude.my/UC-76113b1d-db06-4437-b872-d6326a35579b", img: "certs/76113b1d-db06-4437-b872-d6326a35579b.jpg" },
+];
 
 export const AWARD =
   "Excellence Award FY25-26 from Axis Max Life Insurance, with senior-leadership recognition for a 12-product modernization program that nearly halved new-product delivery timelines.";

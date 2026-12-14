@@ -1,5 +1,6 @@
 .contact {
-  padding-block: clamp(96px, 14vh, 180px) clamp(32px, 5vh, 48px);
+  padding-block: clamp(96px, 14vh, 180px) 0;
+  overflow: hidden;
 }
 
 .contact-copy {
@@ -26,23 +27,6 @@
   color: var(--accent);
   border-color: rgba(205, 230, 75, 0.5);
   cursor: default;
-}
-
-.contact-colophon {
-  margin-top: 64px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--mut);
-  max-width: 58ch;
-}
-
-.contact-colophon a {
-  color: #c9c9c4;
-  transition: color 0.25s ease;
-}
-
-.contact-colophon a:hover {
-  color: var(--accent);
 }
 
 .contact-status {
@@ -87,35 +71,108 @@
   background-size: 100% 2px;
 }
 
-.contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 32px;
-  margin-top: 56px;
-}
-
-.contact-links a {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  color: var(--mut);
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.contact-links a:hover {
-  color: var(--ink);
-}
-
-.contact-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 16px;
+.site-footer {
+  container-type: inline-size;
+  margin-top: clamp(96px, 14vh, 160px);
   border-top: 1px solid var(--line);
-  margin-top: 120px;
-  padding-top: 28px;
-  font-family: 'JetBrains Mono', monospace;
+  padding-top: 48px;
+  color: var(--mut);
+}
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+
+.footer-cols > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.footer-label {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
   font-size: 11px;
   color: var(--mut);
+}
+
+.site-footer a {
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--accent);
+}
+
+.footer-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.footer-now i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: footer-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes footer-pulse {
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-now i { animation: none; }
+}
+
+.footer-base {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+/* Wordmark bleeds off the bottom of the page; the crop is intentional. */
+.footer-mark {
+  margin-top: clamp(24px, 4vw, 48px);
+  height: calc(30.5cqw * 0.74);
+  overflow: hidden;
+  user-select: none;
+}
+
+.footer-mark span {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 30.5cqw;
+  font-weight: 650;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(180deg, #3a3a37 0%, #1c1c1b 55%, #0b0b0b 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@media (max-width: 900px) {
+  .footer-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

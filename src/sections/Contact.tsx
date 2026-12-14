@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { PROFILE, RESUME_FILE } from "../data/content";
 import "./contact.css";
@@ -33,6 +33,72 @@ function CopyEmail() {
   );
 }
 
+function HyderabadClock() {
+  const fmt = () =>
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(new Date());
+  const [time, setTime] = useState(fmt);
+  useEffect(() => {
+    const id = window.setInterval(() => setTime(fmt()), 15000);
+    return () => window.clearInterval(id);
+  }, []);
+  return <time>{time} IST</time>;
+}
+
+function toTop(e: React.MouseEvent) {
+  const lenis = (window as unknown as { __lenis?: { scrollTo: (t: number) => void } }).__lenis;
+  if (!lenis) return;
+  e.preventDefault();
+  lenis.scrollTo(0);
+}
+
+function SiteFooter() {
+  const ext = { target: "_blank", rel: "noreferrer" };
+  return (
+    <footer className="site-footer">
+      <div className="footer-cols">
+        <div>
+          <p className="footer-label">Elsewhere</p>
+          <a href={PROFILE.links.github} {...ext}>GitHub ↗</a>
+          <a href={PROFILE.links.linkedin} {...ext}>LinkedIn ↗</a>
+          <a href={PROFILE.links.leetcode} {...ext}>LeetCode ↗</a>
+        </div>
+        <div>
+          <p className="footer-label">Direct</p>
+          <a href={`mailto:${PROFILE.email}`}>Email</a>
+          <a href={`tel:${PROFILE.phone.replace(/ /g, "")}`}>{PROFILE.phone}</a>
+          <a href={`${import.meta.env.BASE_URL}${RESUME_FILE}`} download>Résumé ↓</a>
+        </div>
+        <div>
+          <p className="footer-label">Local time</p>
+          <span className="footer-now">
+            <i aria-hidden="true" /> <HyderabadClock />
+          </span>
+          <span>Hyderabad, India</span>
+        </div>
+        <div>
+          <p className="footer-label">This site</p>
+          <span>Designed and built by me in React and TypeScript.</span>
+          <a href="https://github.com/valletivarish52/portfolio" {...ext}>Source ↗</a>
+          <a href="#top" onClick={toTop}>Back to top ↑</a>
+        </div>
+      </div>
+
+      <div className="footer-base">
+        <span>© 2026 Varish Valleti</span>
+        <span>Updated {__BUILD_DATE__}</span>
+      </div>
+
+      <div className="footer-mark" aria-hidden="true">
+        <span>Varish</span>
+      </div>
+    </footer>
+  );
+}
+
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export default function Contact() {
@@ -46,13 +112,6 @@ export default function Contact() {
         viewport: { once: true, amount: 0.4 },
         transition: { duration: 0.8, ease: EASE },
       };
-
-  const links = [
-    { label: "GitHub", href: PROFILE.links.github },
-    { label: "LinkedIn", href: PROFILE.links.linkedin },
-    { label: "LeetCode", href: PROFILE.links.leetcode },
-    { label: PROFILE.phone, href: `tel:${PROFILE.phone.replace(/ /g, "")}` },
-  ];
 
   return (
     <section id="contact" className="contact">
@@ -82,39 +141,7 @@ export default function Contact() {
 
         <CopyEmail />
 
-        <div className="contact-links">
-          {links.map((link) =>
-            link.href.startsWith("http") ? (
-              <a key={link.label} href={link.href} target="_blank" rel="noreferrer">
-                {link.label} ↗
-              </a>
-            ) : (
-              <a key={link.label} href={link.href}>
-                {link.label}
-              </a>
-            )
-          )}
-          <a href={`${import.meta.env.BASE_URL}${RESUME_FILE}`} download>
-            Résumé ↓
-          </a>
-        </div>
-
-        <p className="contact-colophon">
-          I designed and built this site myself with React and TypeScript.
-          The code is public.{" "}
-          <a
-            href="https://github.com/valletivarish52/portfolio"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Source ↗
-          </a>
-        </p>
-
-        <footer className="contact-footer">
-          <span>© 2026 Varish Valleti</span>
-          <span>Hyderabad, India · Updated {__BUILD_DATE__}</span>
-        </footer>
+        <SiteFooter />
       </div>
     </section>
   );

@@ -9,6 +9,41 @@ import "./work.css";
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const EASE_CURTAIN: [number, number, number, number] = [0.87, 0, 0.13, 1];
 
+const PREVIEW_W = 1280;
+
+function SitePreview({ url, label }: { url: string; label: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setScale(e.contentRect.width / PREVIEW_W));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const host = new URL(url).host;
+  return (
+    <div className="site-preview">
+      <a className="site-preview-bar" href={url} target="_blank" rel="noreferrer" aria-label={`Open ${label} in a new tab`}>
+        <i /><i /><i />
+        <span>{host}</span>
+        <b aria-hidden="true">Open ↗</b>
+      </a>
+      <div className="site-preview-view" ref={box}>
+        {scale > 0 && (
+          <iframe
+            src={url}
+            title={`${label} live preview`}
+            loading="lazy"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+            style={{ width: PREVIEW_W, height: `${100 / scale}%`, transform: `scale(${scale})` }}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
 function WorkCard({ p, onOpen }: { p: WorkItem; onOpen: () => void }) {
   const reduce = useReducedMotion();
 
@@ -28,7 +63,11 @@ function WorkCard({ p, onOpen }: { p: WorkItem; onOpen: () => void }) {
           }}
           transition={{ duration: 0.7, ease: EASE_CURTAIN }}
         >
-          <FlowField seed={p.seed} tint={p.tint} label={p.name} />
+          {p.preview ? (
+            <SitePreview url={p.preview} label={p.name} />
+          ) : (
+            <FlowField seed={p.seed} tint={p.tint} label={p.name} />
+          )}
         </motion.div>
       </motion.div>
 
@@ -53,11 +92,17 @@ function WorkCard({ p, onOpen }: { p: WorkItem; onOpen: () => void }) {
         </div>
         <p className="work-kind">{p.kind}</p>
         <p className="work-desc">{p.desc}</p>
-        <p className="work-stack">{p.stack.join(" / ")}</p>
+        {p.stack.length > 0 && <p className="work-stack">{p.stack.join(" / ")}</p>}
         {p.liveRepo && <LiveCommit repo={p.liveRepo} />}
-        <button className="work-case" onClick={onOpen}>
-          {p.kind.includes("Planned") ? "The plan" : "Case study"}
-        </button>
+        {p.preview ? (
+          <a className="work-case" href={p.preview} target="_blank" rel="noreferrer">
+            Visit live site ↗
+          </a>
+        ) : (
+          <button className="work-case" onClick={onOpen}>
+            Case study
+          </button>
+        )}
       </motion.div>
     </article>
   );
@@ -79,7 +124,7 @@ export default function Work() {
     let first = true;
     const syncFromHash = () => {
       const m = window.location.hash.match(/^#work\/(.+)$/);
-      const item = m ? WORK.find((w) => slugOf(w.name) === m[1]) : undefined;
+      const item = m ? WORK.find((w) => !w.preview && slugOf(w.name) === m[1]) : undefined;
       // Any traversal or manual hash edit means our pushed entry is gone.
       pushedEntry.current = false;
       setSelected(item ?? null);
