@@ -172,7 +172,7 @@ export const WORK: WorkItem[] = [
     name: "Spot",
     kind: "City app for plans and dating · Personal project",
     desc: "Spot is an app for meeting people in your own city, with two modes. In Friends you join plans that have a fixed number of spots and chat in live rooms by area. In Dating you match with someone and invite them to a real place and time from the chat.",
-    stack: ["Next.js", "TypeScript", "MongoDB", "MapLibre GL", "Playwright"],
+    stack: ["Next.js", "TypeScript", "MongoDB", "MapLibre GL"],
     year: "2026",
     seed: 389,
     tint: "232, 92, 120",
@@ -186,7 +186,7 @@ export const WORK: WorkItem[] = [
       approach:
         "Every feature ships in code but is switched on from a founder console, with no deploy. There are about 40 feature flags, and each one resolves in order from user to cohort, neighbourhood, city and then global, with percentage rollouts. Categories, filters and copy live in JSON config that is validated with Zod and versioned, so a new category shows up across the app without a code change.",
       outcome:
-        "Both modes work end to end. Vitest covers flag resolution and config validation, and Playwright runs the core flows against a database snapshot that is restored when the run ends.",
+        "Both modes work end to end. Vitest covers flag resolution and config validation, and end-to-end tests run the core flows against a database snapshot that is restored when the run ends.",
     },
   },
   {
