@@ -216,3 +216,8 @@
     border-radius: 12px;
   }
 }
+
+/* Phones: size the address so it stays on one line instead of breaking mid-word. */
+@media (max-width: 720px) {
+  .contact-email { font-size: 7.4vw; }
+}

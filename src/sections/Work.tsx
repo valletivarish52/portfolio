@@ -15,13 +15,16 @@ function SitePreview({ url, label, poster }: { url: string; label: string; poste
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   const [live, setLive] = useState(false);
+  // A whole site in an iframe shares the tab's memory on iOS and crashed
+  // phone Safari, so phones and tablets get the screenshot only.
+  const [embed] = useState(() => !poster || matchMedia("(hover: hover) and (min-width: 901px)").matches);
   useEffect(() => {
     const el = box.current;
-    if (!el) return;
+    if (!el || !embed) return;
     const ro = new ResizeObserver(([e]) => setScale(e.contentRect.width / PREVIEW_W));
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [embed]);
   const host = new URL(url).host;
   return (
     <div className="site-preview">
