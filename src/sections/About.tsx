@@ -6,7 +6,7 @@ import LiveCommit from "../components/LiveCommit";
 import "./about.css";
 
 const STATEMENT =
-  "I work on Axis Max Life's policy platforms: setting up new insurance products, searching policies, and bringing lapsed policies back. Most of my time goes into the parts customers never see, like slow queries and what happens when a call fails.";
+  "I'm a backend engineer in Hyderabad working on insurance software. Most of my time goes into the parts customers never see, like slow queries and what happens when a call to another system fails.";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const CURTAIN: [number, number, number, number] = [0.87, 0, 0.13, 1];
@@ -99,11 +99,11 @@ export default function About() {
               {STACK_LINE}
             </motion.p>
             <motion.p className="about-dsa" {...fadeUp(0.15)}>
-              DSA practice on{" "}
+              I practise data structures and algorithms on{" "}
               <a href={PROFILE.links.leetcode} target="_blank" rel="noreferrer">
                 LeetCode
               </a>
-              , solutions committed to{" "}
+              {" "}and keep my solutions in{" "}
               <a
                 href="https://github.com/valletivarish/leetcode"
                 target="_blank"

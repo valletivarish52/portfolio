@@ -63,7 +63,7 @@ function SiteFooter() {
         <div className="footer-brand">
           <p className="footer-name">Varish Valleti</p>
           <p className="footer-bio">
-            I build backend systems for Axis Max Life's policy platforms at Monocept.
+            Backend engineer at Monocept, building insurance systems for Axis Max Life.
           </p>
           <p className="footer-now">
             <i aria-hidden="true" />
@@ -135,7 +135,7 @@ export default function Contact() {
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 0.8, ease: EASE }}
           >
-            Let's talk about your backend team.
+            If you're hiring a backend engineer, email me.
           </motion.h2>
         </div>
 

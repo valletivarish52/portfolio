@@ -5,7 +5,7 @@ export const PROFILE = {
   role: "Backend Engineer, Insurance Platforms",
   availability: "Open to work",
   tagline:
-    "I've spent over two years at Monocept building Axis Max Life's policy platforms. The slowest policy searches used to take 15 seconds; I got them under 3.",
+    "I build the backend systems Axis Max Life Insurance uses to launch products, issue policies and look up existing ones. I work at Monocept, mostly in Java and Spring Boot.",
   location: "Hyderabad, India",
   email: "varishvalleti52@gmail.com",
   phone: "+91 8919504427",
@@ -20,22 +20,22 @@ export const ACHIEVEMENTS = [
   {
     stat: "80%",
     dir: "faster",
-    label: "The slowest policy searches dropped from 15 seconds to under 3.",
+    label: "The slowest policy searches took 15 seconds. They now take under 3.",
   },
   {
     stat: "3000+",
     dir: "records restored",
-    label: "I fixed a live data-mapping bug and restored the affected policies.",
+    label: "A data-mapping bug affected live policies. I fixed it and restored their data.",
   },
   {
     stat: "50%",
     dir: "fewer errors",
-    label: "My team halved production exceptions, and I was part of that work.",
+    label: "My team halved the errors in production, and I was part of that work.",
   },
   {
     stat: "600+",
     dir: "findings resolved",
-    label: "I cleared SonarQube code-quality issues across the codebase.",
+    label: "I fixed code-quality issues that SonarQube found across the codebase.",
   },
 ];
 
@@ -46,7 +46,7 @@ export const EXPERIENCE = [
     meta: "Client: Axis Max Life Insurance · Hyderabad",
     period: "Nov 2024 - Present",
     summary:
-      "I built the systems Axis Max Life uses to set up new insurance products and to search policies. Now I'm building policy reinstatement, the process that brings a lapsed policy back, across the underwriting platform. New products launch without a code release, the slowest searches take under 3 seconds instead of 15, and I look after my own systems in production.",
+      "I build and look after backend services for Axis Max Life Insurance. I started with product setup and policy search, and new products now launch without a code release. Today I'm building reinstatement, which lets a customer bring back a policy that has lapsed.",
   },
   {
     company: "Monocept",
@@ -54,7 +54,7 @@ export const EXPERIENCE = [
     meta: "Remote",
     period: "May 2024 - Nov 2024",
     summary:
-      "I built a banking application on Spring Boot and MySQL with JWT-secured REST APIs and role-based access. It handles fund transfers with balance checks, paginated transaction history, and PDF passbooks sent by email.",
+      "I built a banking application with Spring Boot and MySQL. Customers can transfer money, see their past transactions and get a PDF passbook by email, and each role only sees what it is allowed to.",
   },
 ];
 
@@ -88,7 +88,7 @@ export const WORK: WorkItem[] = [
   {
     name: "MPro",
     kind: "Policy onboarding and search · Axis Max Life",
-    desc: "Axis Max Life launches and issues insurance policies on this platform. I converted its product rules into configuration, removed 3 to 4 database calls from every policy, and reduced the slowest searches from 15 seconds to under 3.",
+    desc: "MPro is the platform Axis Max Life uses to issue insurance policies. I moved its product rules out of the code and into configuration, so a new product no longer needs a release. I also rebuilt policy search to make it faster.",
     stack: ["Spring Boot", "MongoDB", "AWS S3", "CloudFront", "Redis"],
     year: "2025",
     seed: 47,
@@ -112,7 +112,7 @@ export const WORK: WorkItem[] = [
   {
     name: "Dolphin",
     kind: "Underwriting and policy reinstatement · Axis Max Life · In progress",
-    desc: "I'm building backend support for bringing lapsed policies back on Axis Max Life's underwriting platform. I extended 15 APIs across 7 microservices, built the decision flows for payment checks, cancellations and counter offers, and I'm designing the integration with an AI underwriting service.",
+    desc: "Dolphin is the platform Axis Max Life uses to decide whether to insure someone. I'm adding reinstatement, so a customer can bring back a lapsed policy. It has taken changes to 15 APIs across 7 microservices so far, and I'm also designing how the platform will call an AI underwriting service.",
     stack: ["Java", "Spring Boot", "AWS SQS", "DynamoDB", "S3"],
     year: "2026",
     seed: 521,
@@ -158,7 +158,7 @@ export const WORK: WorkItem[] = [
   {
     name: "HRVoice",
     kind: "AI screening calls for hiring · Live product",
-    desc: "HRVoice phones job applicants, asks the hiring team's must-ask questions and sends back every answer with the recording, transcript and a summary. It is live and open for sign-up at nexstopp.com.",
+    desc: "HRVoice phones job applicants and asks them the hiring team's questions. The team gets back the answers, a recording, a transcript and a summary. It is live at nexstopp.com.",
     stack: [],
     year: "2026",
     seed: 0,
@@ -171,7 +171,7 @@ export const WORK: WorkItem[] = [
   {
     name: "Spot",
     kind: "City app for plans and dating · Personal project",
-    desc: "Spot is an app for meeting people in your own city, with two modes. In Friends you join plans that have a fixed number of spots and chat in live rooms by area. In Dating you match with someone and invite them to a real place and time from the chat.",
+    desc: "Spot is an app for meeting people in your own city. In Friends mode you join a plan near you and chat with people in your area. In Dating mode you match with someone and invite them out, with the place and time already set.",
     stack: ["Next.js", "TypeScript", "MongoDB", "MapLibre GL"],
     year: "2026",
     seed: 389,
@@ -192,7 +192,7 @@ export const WORK: WorkItem[] = [
   {
     name: "Guardian Life Assurance",
     kind: "Personal project · Full-stack insurance system",
-    desc: "I built an insurance management system where policies move through their lifecycle automatically and each user role can only reach what it is allowed to. It also has analytics dashboards.",
+    desc: "Guardian is a web app for running an insurance business. It keeps policies, customers and reports in one place, moves each policy to its next step automatically, and limits what each role can see.",
     stack: ["Spring Boot", "React", "MySQL", "Spring Security"],
     year: "2024",
     seed: 172,
@@ -210,7 +210,7 @@ export const WORK: WorkItem[] = [
   {
     name: "Buyzaar Product MS",
     kind: "E-commerce microservice",
-    desc: "I built the product catalog service for an online store so it can be deployed and scaled on its own, behind an API gateway.",
+    desc: "This is the product catalog for an online store, built as its own service. It can be released and scaled without touching the rest of the store.",
     stack: ["Java", "Spring Boot", "Microservices"],
     year: "2026",
     seed: 233,
