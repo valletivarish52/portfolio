@@ -5,7 +5,7 @@ export const PROFILE = {
   role: "Backend Engineer, Insurance Platforms",
   availability: "Open to work",
   tagline:
-    "I build the backend systems Axis Max Life Insurance uses to launch products, issue policies and look up existing ones. I work at Monocept, mostly in Java and Spring Boot.",
+    "I work at Monocept, where I build the software Axis Max Life Insurance uses to launch new products and issue policies. Most of it is Java and Spring Boot.",
   location: "Hyderabad, India",
   email: "varishvalleti52@gmail.com",
   phone: "+91 8919504427",
